@@ -367,10 +367,11 @@
        "doc": "empleado"
       },
       {
-       "auto": "C1-IV-5"
+       "doc": "derechos"
       },
       {
-       "auto": "C1-IV-6"
+       "doc": "derechos",
+       "sec": "incompat"
       }
      ]
     },

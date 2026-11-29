@@ -206,7 +206,7 @@ async function vBib() {
   const B = await json("data/bibliotecas.json");
   const CONV = await json("data/convocatorias.json").catch(() => []);
   const c = CONV.find(x => x.id === "BIB");
-  const nombres = { constitucion: "Constitución", cortes: "Cortes Generales", gobierno: "Gobierno", poder_judicial: "Poder Judicial", ccaa: "Comunidades Autónomas", local: "Administración local", age: "AGE", transparencia: "Transparencia", acto: "Acto administrativo", procedimiento: "Procedimiento", empleado: "Empleado público" };
+  const nombres = { constitucion: "Constitución", cortes: "Cortes Generales", gobierno: "Gobierno", poder_judicial: "Poder Judicial", ccaa: "Comunidades Autónomas", local: "Administración local", age: "AGE", transparencia: "Transparencia", acto: "Acto administrativo", procedimiento: "Procedimiento", empleado: "Empleado público", derechos: "Derechos y disciplina" };
   let h = `<p class="muted"><a href="#/">← Mis oposiciones</a></p><h1 class="nar-t">Bibliotecas · Ministerio de Cultura</h1><p class="sub">${esc(B.nombre)} (${B.grupo})</p>
   <div class="grid">${c ? tarjetaCuenta(c, "m") : ""}
     ${B.modalidades.map((m, i) => `<div class="card ${i ? "m" : "l"}"><h3>${esc(m.nombre)} · ${esc(m.grupo)}</h3><p class="muted">${esc(m.para)}</p><p>${esc(m.plazas)}</p><ul>${m.examen.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
@@ -270,7 +270,7 @@ async function vTemario(sel) {
 async function temarioOtro(file, titulo, cls, linkTxt, linkHref, banco, ruta) {
   const porTema = {}; (banco || []).forEach(p => { if (p.tema) porTema[p.tema] = (porTema[p.tema] || 0) + 1; });
   const B = await json(file);
-  const nombres = { constitucion: "Constitución", cortes: "Cortes Generales", gobierno: "Gobierno", poder_judicial: "Poder Judicial", ccaa: "Comunidades Autónomas", local: "Administración local", age: "AGE", transparencia: "Transparencia", ue: "Unión Europea", acto: "Acto administrativo", procedimiento: "Procedimiento", empleado: "Empleado público" };
+  const nombres = { constitucion: "Constitución", cortes: "Cortes Generales", gobierno: "Gobierno", poder_judicial: "Poder Judicial", ccaa: "Comunidades Autónomas", local: "Administración local", age: "AGE", transparencia: "Transparencia", ue: "Unión Europea", acto: "Acto administrativo", procedimiento: "Procedimiento", empleado: "Empleado público", derechos: "Derechos y disciplina" };
   let nT = 0, nC = 0, nP = 0;
   B.programa.forEach(b => b.temas.forEach(t => { nT++; if (t.comparte?.tipo === "total") nC++; else if (t.comparte) nP++; }));
   let h = `<section class="${cls}-zona"><h2 class="${cls}-t">${esc(titulo)}</h2>${B.estado ? `<p class="aviso">${esc(B.estado)}</p>` : ""}
@@ -396,7 +396,7 @@ function vTarjetas(cont, cards, todas) {
 }
 
 const OPOS = [["C1", "AGE · Administrativo C1", "l"], ["C2", "AGE · Auxiliar C2", "m"], ["SS", "Seguridad Social", "ssc"], ["BIB", "Bibliotecas · Cultura", "bibc"]];
-const SS_DOCS = ["constitucion", "cortes", "poder_judicial", "gobierno", "age", "ccaa", "local", "ue", "acto", "procedimiento", "empleado"];
+const SS_DOCS = ["constitucion", "cortes", "poder_judicial", "gobierno", "age", "ccaa", "local", "ue", "acto", "procedimiento", "empleado", "derechos"];
 const tabCls = k => k === "BIB" ? "t-bib" : k === "C2" ? "t-c2" : k === "SS" ? "t-ss" : k === "C1" ? "t-c1" : "";
 const btnCls = k => k === "BIB" ? "nar" : k === "C2" ? "m" : k === "SS" ? "azul" : "";
 const bancoDe = k => k === "BIB" ? (PBIB || []) : k === "SS" ? (PSS || []) : PREG;
