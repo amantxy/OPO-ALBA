@@ -652,19 +652,34 @@
     {
      "n": 1,
      "titulo": "Ordenación y conservación de fondos.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_practica",
+       "sec": "ordenacion"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 2,
      "titulo": "Atención a investigadores y usuarios.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_practica",
+       "sec": "usuarios"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 3,
      "titulo": "Apoyo a procesos técnicos.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_practica",
+       "sec": "tecnicos"
+      }
+     ],
      "comparte": null
     }
    ]
