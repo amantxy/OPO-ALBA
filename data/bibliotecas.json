@@ -373,79 +373,144 @@
     {
      "n": 7,
      "titulo": "Los documentos y sus clases. Documentos primarios. Documentos secundarios. Documentos terciarios.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_coleccion",
+       "sec": "documentos"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 8,
      "titulo": "Colecciones especiales: fondo antiguo, material gráfico, soportes audiovisuales, etc.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_coleccion",
+       "sec": "especiales"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 9,
      "titulo": "Instalaciones y equipamiento de las bibliotecas.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_coleccion",
+       "sec": "instalaciones"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 10,
      "titulo": "Preservación y conservación del fondo bibliográfico y documental.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_coleccion",
+       "sec": "conservacion"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 11,
      "titulo": "Digitalización. Preservación digital.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_coleccion",
+       "sec": "digitalizacion"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 12,
      "titulo": "Selección y adquisición de fondos bibliográficos.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_coleccion",
+       "sec": "adquisicion"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 13,
      "titulo": "El depósito legal. El depósito legal de publicaciones en línea.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_coleccion",
+       "sec": "deposito"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 14,
      "titulo": "Proceso técnico de los fondos bibliográficos: registro, sellado, etc.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_proceso",
+       "sec": "registro"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 15,
      "titulo": "Proceso técnico: ordenación de los fondos y gestión de los depósitos. Recuentos.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_proceso",
+       "sec": "ordenacion"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 16,
      "titulo": "La descripción bibliográfica y el control de autoridades.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_proceso",
+       "sec": "descripcion"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 17,
      "titulo": "El formato MARC 21.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_proceso",
+       "sec": "marc"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 18,
      "titulo": "Números de identificación bibliográfica: el ISBN, el ISSN y otros sistemas nacionales e internacionales. Identificadores permanentes en Internet.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_proceso",
+       "sec": "identificadores"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 19,
      "titulo": "Clasificación. Clasificaciones sistemáticas y alfabéticas. La CDU.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_proceso",
+       "sec": "clasificacion"
+      }
+     ],
      "comparte": null
     },
     {
