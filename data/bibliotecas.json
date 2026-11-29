@@ -516,43 +516,78 @@
     {
      "n": 20,
      "titulo": "Servicios a los lectores: referencia e información bibliográfica. Alfabetización informacional.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_servicios",
+       "sec": "referencia"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 21,
      "titulo": "Servicios a los lectores: lectura en sala y libre acceso.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_servicios",
+       "sec": "sala"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 22,
      "titulo": "Tipos de préstamos. El préstamo interbibliotecario.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_servicios",
+       "sec": "prestamo"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 23,
      "titulo": "Bibliografías. Bibliografías nacionales.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_servicios",
+       "sec": "bibliografias"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 24,
      "titulo": "Sistemas integrados de gestión bibliotecaria.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_servicios",
+       "sec": "sigb"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 25,
      "titulo": "OPAC. Herramientas de descubrimiento.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_servicios",
+       "sec": "opac"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 26,
      "titulo": "Internet: historia y gobernanza de Internet, W3C.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_redes",
+       "sec": "internet"
+      }
+     ],
      "comparte": {
       "tipo": "parcial",
       "C1": [
@@ -567,25 +602,45 @@
     {
      "n": 27,
      "titulo": "Cooperación bibliotecaria: organismos y proyectos.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_redes",
+       "sec": "cooperacion"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 28,
      "titulo": "Principales catálogos colectivos.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_redes",
+       "sec": "catalogos"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 29,
      "titulo": "Bibliotecas digitales y recolectores OAI-PMH.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_redes",
+       "sec": "digitales"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 30,
      "titulo": "Agentes de la producción y difusión del libro.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_redes",
+       "sec": "agentes"
+      }
+     ],
      "comparte": null
     }
    ]
