@@ -507,19 +507,34 @@
      "n": 4,
      "titulo": "La cotización a la Seguridad Social: normas comunes del sistema. La liquidación de cuotas. El régimen general de la Seguridad Social. Supuestos especiales. Bases y tipos de cotización. Liquidación de otras deudas.",
      "comparte": null,
-     "ir": []
+     "ir": [
+      {
+       "doc": "ss_cotizacion",
+       "sec": "cotizacion"
+      }
+     ]
     },
     {
      "n": 5,
      "titulo": "La gestión recaudatoria: concepto, competencia y objeto. Responsables del pago. Requisitos para el pago. Medios de pago. Control de recaudación. Revisión de los actos de gestión recaudatoria. La recaudación en periodo voluntario. Efectos de la falta de cotización en período reglamentario. Recaudación de otros recursos. Aplazamientos. Devolución de ingresos indebidos. Capital coste de pensiones.",
      "comparte": null,
-     "ir": []
+     "ir": [
+      {
+       "doc": "ss_cotizacion",
+       "sec": "recaudacion"
+      }
+     ]
     },
     {
      "n": 6,
      "titulo": "La recaudación en vía ejecutiva. Normas generales. Iniciación y título ejecutivo. La providencia de apremio. Oposición y efectos. El embargo de bienes. Enajenación de bienes: modalidades. Créditos incobrables. Tercerías.",
      "comparte": null,
-     "ir": []
+     "ir": [
+      {
+       "doc": "ss_cotizacion",
+       "sec": "ejecutiva"
+      }
+     ]
     },
     {
      "n": 7,
@@ -534,7 +549,8 @@
      },
      "ir": [
       {
-       "auto": "C1-IV-9"
+       "doc": "ss_prestaciones",
+       "sec": "accion"
       }
      ]
     },
@@ -542,31 +558,56 @@
      "n": 8,
      "titulo": "Incapacidad temporal: concepto y causas que motivan esta situación. Beneficiarios. Prestación económica: determinación y cuantía. Nacimiento, duración y extinción del derecho al subsidio. Reconocimiento y pago. Control de la incapacidad. Incapacidad permanente contributiva: concepto. Grados de incapacidad. Prestaciones. Determinación y cuantía. Beneficiarios. Nacimiento, duración y extinción del derecho. Lesiones permanentes no incapacitantes. La calificación y revisión de la incapacidad permanente.",
      "comparte": null,
-     "ir": []
+     "ir": [
+      {
+       "doc": "ss_prestaciones",
+       "sec": "it"
+      }
+     ]
     },
     {
      "n": 9,
      "titulo": "Nacimiento y cuidado de menor. Ejercicio corresponsable del cuidado del lactante. Prestación por riesgo durante el embarazo. Prestación por riesgo durante la lactancia natural. Asignación económica por hijo o menor acogido a cargo. Prestación económica por nacimiento o adopción de hijo en supuestos de familias numerosas o monoparentales y en los casos de madres o padres con discapacidad. Prestación por parto o adopción Subsidio por cuidado de menores afectados por cáncer u otra enfermedad grave.",
      "comparte": null,
-     "ir": []
+     "ir": [
+      {
+       "doc": "ss_prestaciones",
+       "sec": "nacimiento"
+      }
+     ]
     },
     {
      "n": 10,
      "titulo": "Jubilación en la modalidad contributiva: concepto. Jubilación ordinaria: requisitos: especial referencia a la edad de jubilación. Determinación de la cuantía de la prestación: base reguladora y porcentaje. Jubilación anticipada, jubilación parcial y jubilación flexible. Compatibilidad de la pensión de jubilación y el trabajo. Suspensión y extinción de la prestación. Especial referencia a la aplicación de la normativa anterior a la Ley 27/2011.",
      "comparte": null,
-     "ir": []
+     "ir": [
+      {
+       "doc": "ss_prestaciones",
+       "sec": "jubilacion"
+      }
+     ]
     },
     {
      "n": 11,
      "titulo": "La protección por muerte y supervivencia. Hecho causante. Requisitos para las prestaciones de viudedad, orfandad y en favor de familiares. Cuantía de las prestaciones. Compatibilidad. Suspensión y Extinción. Normas específicas en caso de muerte derivada de accidente de trabajo o enfermedad profesional. Efectividad económica de las prestaciones. El auxilio por defunción.",
      "comparte": null,
-     "ir": []
+     "ir": [
+      {
+       "doc": "ss_prestaciones",
+       "sec": "muerte"
+      }
+     ]
     },
     {
      "n": 12,
      "titulo": "Prestaciones no contributivas y asistenciales. El ingreso mínimo vital: beneficiarios, requisitos y duración. Obligaciones de las personas beneficiarias. Cuantía, pago, reintegro de prestaciones indebidas. Prestaciones familiares múltiples. Prestaciones familiares en la modalidad contributiva. Las pensiones no contributivas: Invalidez no contributiva: Jubilación no contributiva.",
      "comparte": null,
-     "ir": []
+     "ir": [
+      {
+       "doc": "ss_prestaciones",
+       "sec": "nocontributivas"
+      }
+     ]
     },
     {
      "n": 13,
