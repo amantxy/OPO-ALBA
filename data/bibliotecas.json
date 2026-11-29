@@ -208,13 +208,31 @@
     {
      "n": 10,
      "titulo": "La legislación española sobre el Patrimonio Histórico Español. Ley de Propiedad intelectual y su reflejo en la gestión de bibliotecas.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_legislacion",
+       "sec": "patrimonio"
+      },
+      {
+       "doc": "bib_legislacion",
+       "sec": "propiedad"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 11,
      "titulo": "Legislación bibliotecaria española. Ley 10/2007 de la lectura, del libro y las bibliotecas. Ley 1/2015 reguladora de la Biblioteca Nacional de España.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_legislacion",
+       "sec": "lectura"
+      },
+      {
+       "doc": "bib_legislacion",
+       "sec": "bne"
+      }
+     ],
      "comparte": null
     }
    ]
