@@ -307,37 +307,67 @@
     {
      "n": 1,
      "titulo": "El concepto de bibliotecas. Clases de bibliotecas.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_tipos",
+       "sec": "concepto"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 2,
      "titulo": "Bibliotecas nacionales: concepto, funciones y servicios.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_tipos",
+       "sec": "nacionales"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 3,
      "titulo": "Bibliotecas públicas: concepto, funciones y servicios.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_tipos",
+       "sec": "publicas"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 4,
      "titulo": "Bibliotecas universitarias: concepto, funciones y servicios.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_tipos",
+       "sec": "universitarias"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 5,
      "titulo": "Bibliotecas especializadas: concepto, funciones y servicios.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_tipos",
+       "sec": "especializadas"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 6,
      "titulo": "Las hemerotecas.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_tipos",
+       "sec": "hemerotecas"
+      }
+     ],
      "comparte": null
     },
     {
