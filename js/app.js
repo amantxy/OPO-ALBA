@@ -208,7 +208,7 @@ async function vBib() {
   const B = await json("data/bibliotecas.json");
   const CONV = await json("data/convocatorias.json").catch(() => []);
   const c = CONV.find(x => x.id === "BIB");
-  const nombres = { constitucion: "Constitución", cortes: "Cortes Generales", gobierno: "Gobierno", poder_judicial: "Poder Judicial", ccaa: "Comunidades Autónomas", local: "Administración local", age: "AGE", transparencia: "Transparencia", acto: "Acto administrativo", procedimiento: "Procedimiento", empleado: "Empleado público", derechos: "Derechos y disciplina", bib_legislacion: "Legislación bibliotecaria" };
+  const nombres = { constitucion: "Constitución", cortes: "Cortes Generales", gobierno: "Gobierno", poder_judicial: "Poder Judicial", ccaa: "Comunidades Autónomas", local: "Administración local", age: "AGE", transparencia: "Transparencia", acto: "Acto administrativo", procedimiento: "Procedimiento", empleado: "Empleado público", derechos: "Derechos y disciplina", bib_legislacion: "Legislación bibliotecaria", bib_cultura: "Ministerio de Cultura" };
   let h = `<p class="muted"><a href="#/">← Mis oposiciones</a></p><h1 class="nar-t">Bibliotecas · Ministerio de Cultura</h1><p class="sub">${esc(B.nombre)} (${B.grupo})</p>
   <div class="grid">${c ? tarjetaCuenta(c, "m") : ""}
     ${B.modalidades.map((m, i) => `<div class="card ${i ? "m" : "l"}"><h3>${esc(m.nombre)} · ${esc(m.grupo)}</h3><p class="muted">${esc(m.para)}</p><p>${esc(m.plazas)}</p><ul>${m.examen.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
@@ -272,7 +272,7 @@ async function vTemario(sel) {
 async function temarioOtro(file, titulo, cls, linkTxt, linkHref, banco, ruta) {
   const porTema = {}; (banco || []).forEach(p => { if (p.tema) porTema[p.tema] = (porTema[p.tema] || 0) + 1; });
   const B = await json(file);
-  const nombres = { constitucion: "Constitución", cortes: "Cortes Generales", gobierno: "Gobierno", poder_judicial: "Poder Judicial", ccaa: "Comunidades Autónomas", local: "Administración local", age: "AGE", transparencia: "Transparencia", ue: "Unión Europea", acto: "Acto administrativo", procedimiento: "Procedimiento", empleado: "Empleado público", derechos: "Derechos y disciplina", bib_legislacion: "Legislación bibliotecaria" };
+  const nombres = { constitucion: "Constitución", cortes: "Cortes Generales", gobierno: "Gobierno", poder_judicial: "Poder Judicial", ccaa: "Comunidades Autónomas", local: "Administración local", age: "AGE", transparencia: "Transparencia", ue: "Unión Europea", acto: "Acto administrativo", procedimiento: "Procedimiento", empleado: "Empleado público", derechos: "Derechos y disciplina", bib_legislacion: "Legislación bibliotecaria", bib_cultura: "Ministerio de Cultura" };
   let nT = 0, nC = 0, nP = 0;
   B.programa.forEach(b => b.temas.forEach(t => { nT++; if (t.comparte?.tipo === "total") nC++; else if (t.comparte) nP++; }));
   let h = `<section class="${cls}-zona"><h2 class="${cls}-t">${esc(titulo)}</h2>${B.estado ? `<p class="aviso">${esc(B.estado)}</p>` : ""}
@@ -323,6 +323,11 @@ async function vTema(slug, secKey, tab) {
   let T;
   try { T = await tema(slug); } catch (e) { pintar(`<p>No encuentro este tema.</p>`); return; }
   const sec = T.secciones.find(s => s.key === secKey) || T.secciones[0];
+  if (!sec.preguntas.length && (T.cubre?.BIB || T.cubre?.SS)) {
+    const banco = T.cubre.BIB ? await baseBib() : await baseSS();
+    const ts = T.cubre.BIB || T.cubre.SS;
+    sec.preguntas = banco.filter(p => ts.includes(p.tema)).map(p => p.id);
+  }
   const disponibles = TABS.filter(([k]) => {
     if (k === "resumen") return sec.resumen.length; if (k === "apuntes") return sec.apuntes.length;
     if (k === "esquema") return sec.esquema.length; if (k === "cornell" || k === "tarjetas") return sec.cornell.filas.length;
@@ -402,8 +407,8 @@ const SS_DOCS = ["constitucion", "cortes", "poder_judicial", "gobierno", "age", 
 const tabCls = k => k === "BIB" ? "t-bib" : k === "C2" ? "t-c2" : k === "SS" ? "t-ss" : k === "C1" ? "t-c1" : "";
 const btnCls = k => k === "BIB" ? "nar" : k === "C2" ? "m" : k === "SS" ? "azul" : "";
 const bancoDe = k => k === "BIB" ? (PBIB || []) : k === "SS" ? (PSS || []) : PREG;
-const BIB_DOCS = ["constitucion", "cortes", "gobierno", "poder_judicial", "ccaa", "local", "age", "transparencia", "procedimiento", "acto", "empleado", "derechos", "bib_legislacion"];
-const SECN = { patrimonio: "Patrimonio Histórico (L 16/1985)", propiedad: "Propiedad intelectual", lectura: "Ley 10/2007", bne: "Ley 1/2015 BNE" };
+const BIB_DOCS = ["constitucion", "cortes", "gobierno", "poder_judicial", "ccaa", "local", "age", "transparencia", "procedimiento", "acto", "empleado", "derechos", "bib_legislacion", "bib_cultura"];
+const SECN = { patrimonio: "Patrimonio Histórico (L 16/1985)", propiedad: "Propiedad intelectual", lectura: "Ley 10/2007", bne: "Ley 1/2015 BNE", ministerio: "Estructura del Ministerio", organismos: "Organismos y BNE", estatales: "Bibliotecas Públicas del Estado" };
 function opoTabs(ruta, sel) {
   return `<div class="tabs opo-tabs">${[["", "Todas"]].concat(OPOS.map(o => [o[0], o[1]])).map(([k, n]) => `<a class="${(sel || "") === k ? "on" : ""} ${tabCls(k)}" href="#/${ruta}${k ? "/" + k : ""}">${n}</a>`).join("")}</div>`;
 }

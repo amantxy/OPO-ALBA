@@ -202,7 +202,20 @@
     {
      "n": 9,
      "titulo": "El Ministerio de Cultura. Organismos Autónomos adscritos a este Ministerio. Archivos, Bibliotecas y Museos Estatales.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_cultura",
+       "sec": "ministerio"
+      },
+      {
+       "doc": "bib_cultura",
+       "sec": "organismos"
+      },
+      {
+       "doc": "bib_cultura",
+       "sec": "estatales"
+      }
+     ],
      "comparte": null
     },
     {
