@@ -254,7 +254,8 @@
      },
      "ir": [
       {
-       "auto": "C1-III-1"
+       "doc": "age_derecho",
+       "sec": "fuentes"
       }
      ]
     },
@@ -271,7 +272,8 @@
      },
      "ir": [
       {
-       "auto": "C1-III-1"
+       "doc": "age_derecho",
+       "sec": "fuentes"
       }
      ]
     },
@@ -396,7 +398,8 @@
      },
      "ir": [
       {
-       "auto": "C1-II-1"
+       "doc": "age_ciudadano",
+       "sec": "atencion"
       }
      ]
     },
@@ -415,7 +418,8 @@
      },
      "ir": [
       {
-       "auto": "C1-III-7"
+       "doc": "age_derecho",
+       "sec": "igualdad"
       }
      ]
     },
@@ -434,7 +438,8 @@
      },
      "ir": [
       {
-       "auto": "C1-II-4"
+       "doc": "age_ciudadano",
+       "sec": "datos"
       }
      ]
     },
@@ -453,7 +458,8 @@
      },
      "ir": [
       {
-       "auto": "C1-II-3"
+       "doc": "age_ciudadano",
+       "sec": "electronica"
       }
      ]
     }
