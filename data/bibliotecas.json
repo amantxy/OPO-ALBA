@@ -257,25 +257,45 @@
     {
      "n": 1,
      "titulo": "La invención y difusión de la imprenta. Los incunables.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_historia",
+       "sec": "incunables"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 2,
      "titulo": "El libro y las bibliotecas durante los siglos XVI y XVII.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_historia",
+       "sec": "siglo16"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 3,
      "titulo": "El libro y las bibliotecas durante los siglos XVIII y XIX. Avances tecnológicos.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_historia",
+       "sec": "siglo18"
+      }
+     ],
      "comparte": null
     },
     {
      "n": 4,
      "titulo": "El libro y las bibliotecas durante el siglo XX. La industria del libro y la edición en la actualidad.",
-     "ir": [],
+     "ir": [
+      {
+       "doc": "bib_historia",
+       "sec": "siglo20"
+      }
+     ],
      "comparte": null
     }
    ]
