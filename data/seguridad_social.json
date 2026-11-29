@@ -234,7 +234,12 @@
      "n": 12,
      "titulo": "El Ministerio de Inclusión, Seguridad Social y Migraciones. Organización. Estructura y funciones.",
      "comparte": null,
-     "ir": []
+     "ir": [
+      {
+       "doc": "ss_sistema",
+       "sec": "ministerio"
+      }
+     ]
     },
     {
      "n": 13,
@@ -471,7 +476,8 @@
      },
      "ir": [
       {
-       "auto": "C1-IV-9"
+       "doc": "ss_sistema",
+       "sec": "lgss"
       }
      ]
     },
@@ -479,13 +485,23 @@
      "n": 2,
      "titulo": "Campo de aplicación y composición del sistema de la Seguridad Social. Régimen general: ámbito subjetivo de aplicación, inclusiones y exclusiones. Regímenes especiales: enumeración, características generales, altas, bajas y cotización. Particularidades de la acción protectora. Sistemas especiales: enumeración y características generales. Altas, bajas y cotización. Particularidades de la acción protectora.",
      "comparte": null,
-     "ir": []
+     "ir": [
+      {
+       "doc": "ss_sistema",
+       "sec": "campo"
+      }
+     ]
     },
     {
      "n": 3,
      "titulo": "Normas sobre afiliación. Altas y bajas en el régimen general. Procedimiento y efectos. El convenio especial y otras situaciones asimiladas a la del alta. Encuadramiento e inscripción.",
      "comparte": null,
-     "ir": []
+     "ir": [
+      {
+       "doc": "ss_sistema",
+       "sec": "afiliacion"
+      }
+     ]
     },
     {
      "n": 4,
@@ -556,7 +572,12 @@
      "n": 13,
      "titulo": "Recursos generales del sistema de la Seguridad Social. El patrimonio único de la seguridad social: titularidad, adscripción, administración y custodia. Los negocios jurídicos patrimoniales: adquisición, enajenación, arrendamiento y cesión. El Fondo de Reserva de la Seguridad Social: constitución, dotación y disposición. Gestión de los recursos financieros: atribución de funciones. Pago de prestaciones de la Seguridad Social.",
      "comparte": null,
-     "ir": []
+     "ir": [
+      {
+       "doc": "ss_sistema",
+       "sec": "patrimonio"
+      }
+     ]
     }
    ]
   }
