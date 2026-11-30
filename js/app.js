@@ -342,6 +342,7 @@ async function vTema(slug, secKey, tab, ctx) {
     if (k === "esquema") return sec.esquema.length; if (k === "cornell" || k === "tarjetas") return sec.cornell.filas.length;
     if (k === "examen") return sec.preguntas.length; return true;
   });
+  if (!tab && ctx === "bib" && disponibles.find(([k]) => k === "apuntes")) tab = "apuntes";
   if (!tab || !disponibles.find(([k]) => k === tab)) tab = disponibles[0][0];
   const r = rep(slug, sec.key);
   let h = `<p class="muted">${ctx === "bib" ? `<a href="#/bib/temario">← Temario de Bibliotecas</a>` : ctx === "ss" ? `<a href="#/ss">← Seguridad Social</a>` : `<a href="#/temario">← Temario</a>`}</p><h1>${esc(T.titulo)}</h1><div>${chipOpo(T.cubre)}</div>`;
