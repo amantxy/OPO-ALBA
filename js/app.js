@@ -348,7 +348,7 @@ async function vTema(slug, secKey, tab) {
   h += `<h2>${esc(sec.titulo)}${star(sec.ex)}</h2>${sec.programa ? `<p class="sub">${esc(sec.programa)}</p>` : ""}`;
   h += `<div class="prog-sec">Repasos: ${r.r.map((v, i) => `<label><input type="checkbox" ${v ? "checked" : ""} onchange="OPO.rep('${slug}','${sec.key}',${i},this.checked)">${i + 1}.º</label>`).join("")}
         <label><input type="checkbox" ${r.dom ? "checked" : ""} onchange="OPO.rep('${slug}','${sec.key}','dom',this.checked)">Dominado</label></div>`;
-  h += `<div class="tabs">${disponibles.map(([k, n]) => `<a class="${k === tab ? "on" : ""}" href="#/tema/${slug}/${sec.key}/${k}">${n}${k === "examen" ? ` (${sec.preguntas.length})` : ""}</a>`).join("")}</div>`;
+  h += `<div class="tabs">${disponibles.map(([k, n]) => `<a class="${k === tab ? "on" : ""}" href="#/tema/${slug}/${sec.key}/${k}">${k === "apuntes" && sec.desarrollo ? "Temario desarrollado" : n}${k === "examen" ? ` (${sec.preguntas.length})` : ""}</a>`).join("")}</div>`;
   h += `<div id="cont"></div>`;
   pintar(h);
   const cont = $("#cont");
