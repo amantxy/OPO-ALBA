@@ -195,7 +195,7 @@ async function vPortada() {
     <section class="opo-bloque bib">
       <div class="opo-cab"><h2>Bibliotecas · Ministerio de Cultura</h2><p>Escala Auxiliar de Archivos, Bibliotecas y Museos · Sección Bibliotecas (C1) · BOE de 2026</p></div>
       <div class="grid">${by.BIB ? tarjetaCuenta(by.BIB, "bibc") : ""}</div>
-      <div class="fila"><a class="btn nar" href="#/bib">Entrar en Bibliotecas</a><a class="btn nar o" href="#/temario/BIB">Temario Bibliotecas</a></div>
+      <div class="fila"><a class="btn nar" href="#/bib">Entrar en Bibliotecas</a><a class="btn nar o" href="#/bib/temario">Temario Bibliotecas</a></div>
     </section>
     <section class="opo-bloque espera">
       <div class="opo-cab"><h2>En espera · Comunidades autónomas</h2><p>Sin convocatoria abierta ahora mismo. Gran parte del temario general (Constitución, procedimiento, empleado público…) coincide con AGE.</p></div>
@@ -205,7 +205,7 @@ async function vPortada() {
   cuentas();
 }
 
-async function vBib() {
+async function vBib(ancla) {
   menu("bib"); await baseBib();
   const porTema = {}; PBIB.forEach(p => { if (p.tema) porTema[p.tema] = (porTema[p.tema] || 0) + 1; });
   const exB = [...new Set(PBIB.map(p => p.examen))].map(k => [k, PBIB.find(p => p.examen === k).lab]);
@@ -225,12 +225,12 @@ async function vBib() {
   </div>
   <p class="fila"><a class="btn s o" href="examenes/bib/BIB_2025.pdf" target="_blank">Cuadernillo 2026</a><a class="btn s o" href="examenes/bib/BIB_2024.pdf" target="_blank">Cuadernillo 2024</a><a class="btn s o" href="examenes/bib/BIB_2019.pdf" target="_blank">Cuadernillo 2021</a><a class="btn s o" href="examenes/bib/supuestos_BIB_2019.pdf" target="_blank">Supuestos 2021</a><a class="btn s o" href="examenes/bib/BIB_2017.pdf" target="_blank">Cuadernillo 2017</a><a class="btn s o" href="examenes/bib/supuestos_BIB_2017.pdf" target="_blank">Supuestos 2017</a><a class="btn s o" href="examenes/bib/plantilla_BIB_2024_A.pdf" target="_blank">Plantilla 2024</a><a class="btn s o" href="examenes/bib/plantillas_BIB_2025.pdf" target="_blank">Plantillas 2025</a><a class="btn s o" href="examenes/bib/criterios_catalogacion_2025.pdf" target="_blank">Criterios de catalogación del tribunal (2025)</a></p>
   <p class="muted">Banco: ${PBIB.length} preguntas oficiales de la Sección Bibliotecas (turno libre) con la respuesta oficial. La clasificación por tema es orientativa. Los supuestos prácticos de 2024 y 2026 se pueden hacer completos con su caso.</p>
-  <h2 class="nar-t" style="margin-top:20px">Temario oficial · Sección Bibliotecas · turno libre</h2>
+  <h2 class="nar-t" id="temario-bib" style="margin-top:20px">Temario oficial · Sección Bibliotecas · turno libre</h2>
   <div class="aviso">Los 48 temas tienen material completo: temario desarrollado o texto oficial del BOE, resumen, esquema, Cornell y tarjetas. Los temas que comparte con AGE enlazan también a su documento; en I.7 e I.8 hay un documento propio con lo que solo pide Bibliotecas (IV Plan de Igualdad, Unidades de Igualdad, CTBG y UIT).</div>`;
   for (const b of B.programa) {
     h += `<div class="bloque card bib"><h3>Bloque ${b.bloque}. ${esc(b.nombre)}</h3>`;
     for (const t of b.temas) {
-      const links = t.ir.map(d => d.doc ? `<a class="btn s" href="#/tema/${d.doc}${d.sec ? "/" + d.sec : ""}">${esc((d.sec && SECN[d.doc + "/" + d.sec]) || nombres[d.doc] || d.doc)}</a>` : `<a class="btn s o" href="#/tema/${d.auto}">Tema ${d.auto.replace("C1-", "C1 ").replace(/-/g, ".")}</a>`).join(" ");
+      const links = t.ir.map(d => d.doc ? `<a class="btn s" href="#/bib/tema/${d.doc}${d.sec ? "/" + d.sec : ""}">${esc((d.sec && SECN[d.doc + "/" + d.sec]) || nombres[d.doc] || d.doc)}</a>` : `<a class="btn s o" href="#/tema/${d.auto}">Tema ${d.auto.replace("C1-", "C1 ").replace(/-/g, ".")}</a>`).join(" ");
       const nq = b.bloque === "IV" ? PBIB.filter(p => p.parte > 1).length : (porTema[b.bloque + "." + t.n] || 0);
       const qlink = nq ? (b.bloque === "IV" ? (t.n === 1 ? `<a class="btn s o" href="#/bibp/IV">★ ${nq} preguntas de supuestos prácticos oficiales</a>` : "") : `<a class="btn s o" href="#/bibp/${b.bloque}.${t.n}">★ ${nq} preguntas de examen</a>`) : "";
       h += `<div class="tema-li"><div class="n">${b.bloque}.${t.n}</div><div class="t">${esc(t.titulo)}<div class="fila" style="margin-top:6px">${t.comparte ? `<span class="chip ${t.comparte.tipo === "total" ? "comp" : "parc"}">${t.comparte.tipo === "total" ? "Compartido" : "En parte"} · ${t.comparte.C1.join(", ")} · ${t.comparte.C2.join(", ")}</span>` : `<span class="chip nuevo">Nuevo</span>`}</div><div class="fila" style="margin-top:6px">${links || '<span class="pend">En preparación</span>'} ${qlink}</div></div></div>`;
@@ -238,6 +238,7 @@ async function vBib() {
     h += `</div>`;
   }
   pintar(h); cuentas();
+  if (ancla) { const el = document.getElementById("temario-bib"); if (el) el.scrollIntoView(); }
 }
 async function vBibPreg(t) {
   menu("bib"); await baseBib();
@@ -287,7 +288,7 @@ async function temarioOtro(file, titulo, cls, linkTxt, linkHref, banco, ruta) {
     for (const t of b.temas) {
       const c = t.comparte;
       const chip = c ? `<span class="chip ${c.tipo === "total" ? "comp" : "parc"}">${c.tipo === "total" ? "Compartido" : "En parte"} · ${c.C1.concat(c.C2).join(", ")}</span>${c.nota ? `<span class="muted"> ${esc(c.nota)}</span>` : ""}` : `<span class="chip nuevo-${cls}">Nuevo</span>`;
-      const links = (t.ir || []).map(d => d.doc ? `<a class="btn s" href="#/tema/${d.doc}${d.sec ? "/" + d.sec : ""}">${esc(SECN[d.doc + "/" + d.sec] || nombres[d.doc] || d.doc)}</a>` : `<a class="btn s o" href="#/tema/${d.auto}">Tema ${d.auto.replace("C1-", "C1 ").replace(/-/g, ".")}</a>`).join(" ");
+      const links = (t.ir || []).map(d => d.doc ? `<a class="btn s" href="${cls === "nar" ? "#/bib/tema/" : cls === "azul" ? "#/ss/tema/" : "#/tema/"}${d.doc}${d.sec ? "/" + d.sec : ""}">${esc(SECN[d.doc + "/" + d.sec] || nombres[d.doc] || d.doc)}</a>` : `<a class="btn s o" href="#/tema/${d.auto}">Tema ${d.auto.replace("C1-", "C1 ").replace(/-/g, ".")}</a>`).join(" ");
       const nq = porTema[b.bloque + "." + t.n] || 0;
       const ql = nq && ruta ? ` <a class="btn s o" href="#/${ruta}/${b.bloque}.${t.n}">★ ${nq} preguntas de examen</a>` : "";
       h += `<div class="tema-li"><div class="n">${b.bloque}.${t.n}</div><div class="t">${esc(t.titulo)}<div class="fila" style="margin-top:6px">${chip}</div><div class="fila" style="margin-top:6px">${links || '<span class="pend">En preparación</span>'}${ql}</div></div></div>`;
@@ -322,8 +323,9 @@ async function vSS() {
 
 /* ---------- tema ---------- */
 const TABS = [["resumen", "Resumen"], ["apuntes", "Texto oficial"], ["esquema", "Esquema"], ["cornell", "Cornell"], ["tarjetas", "Tarjetas"], ["examen", "Preguntas de examen"], ["notas", "Mis notas"]];
-async function vTema(slug, secKey, tab) {
-  menu("temario"); await base();
+async function vTema(slug, secKey, tab, ctx) {
+  const P = ctx ? `#/${ctx}/tema/` : "#/tema/";
+  menu(ctx || "temario"); await base();
   let T;
   try { T = await tema(slug); } catch (e) { pintar(`<p>No encuentro este tema.</p>`); return; }
   const sec = T.secciones.find(s => s.key === secKey) || T.secciones[0];
@@ -342,13 +344,13 @@ async function vTema(slug, secKey, tab) {
   });
   if (!tab || !disponibles.find(([k]) => k === tab)) tab = disponibles[0][0];
   const r = rep(slug, sec.key);
-  let h = `<p class="muted"><a href="#/temario">← Temario</a></p><h1>${esc(T.titulo)}</h1><div>${chipOpo(T.cubre)}</div>`;
+  let h = `<p class="muted">${ctx === "bib" ? `<a href="#/bib/temario">← Temario de Bibliotecas</a>` : ctx === "ss" ? `<a href="#/ss">← Seguridad Social</a>` : `<a href="#/temario">← Temario</a>`}</p><h1>${esc(T.titulo)}</h1><div>${chipOpo(T.cubre)}</div>`;
   if (T.auto) h += `<div class="aviso">${T.ofimatica ? "Tema de ofimática: aquí tienes las preguntas reales de los exámenes oficiales sobre este tema. El resumen, el esquema y las fichas están en preparación." : "Texto oficial del BOE de este tema y preguntas reales de examen. El resumen, el esquema y las fichas Cornell están en preparación."}</div>`;
-  if (T.secciones.length > 1) h += `<div class="secnav">${T.secciones.map(s => `<a class="${s.key === sec.key ? "on" : ""}" href="#/tema/${slug}/${s.key}/${tab}">${esc(s.corto)}</a>`).join("")}</div>`;
+  if (T.secciones.length > 1) h += `<div class="secnav">${T.secciones.map(s => `<a class="${s.key === sec.key ? "on" : ""}" href="${P}${slug}/${s.key}/${tab}">${esc(s.corto)}</a>`).join("")}</div>`;
   h += `<h2>${esc(sec.titulo)}${star(sec.ex)}</h2>${sec.programa ? `<p class="sub">${esc(sec.programa)}</p>` : ""}`;
   h += `<div class="prog-sec">Repasos: ${r.r.map((v, i) => `<label><input type="checkbox" ${v ? "checked" : ""} onchange="OPO.rep('${slug}','${sec.key}',${i},this.checked)">${i + 1}.º</label>`).join("")}
         <label><input type="checkbox" ${r.dom ? "checked" : ""} onchange="OPO.rep('${slug}','${sec.key}','dom',this.checked)">Dominado</label></div>`;
-  h += `<div class="tabs">${disponibles.map(([k, n]) => `<a class="${k === tab ? "on" : ""}" href="#/tema/${slug}/${sec.key}/${k}">${k === "apuntes" && sec.desarrollo ? "Temario desarrollado" : n}${k === "examen" ? ` (${sec.preguntas.length})` : ""}</a>`).join("")}</div>`;
+  h += `<div class="tabs">${disponibles.map(([k, n]) => `<a class="${k === tab ? "on" : ""}" href="${P}${slug}/${sec.key}/${k}">${k === "apuntes" && sec.desarrollo ? "Temario desarrollado" : n}${k === "examen" ? ` (${sec.preguntas.length})` : ""}</a>`).join("")}</div>`;
   h += `<div id="cont"></div>`;
   pintar(h);
   const cont = $("#cont");
@@ -619,10 +621,10 @@ async function vOrden(sel) {
   S.orden = S.orden || {};
   const DIF = { 1: ["Fácil", "dif1"], 2: ["Media", "dif2"], 3: ["Difícil", "dif3"] };
   const enlace = (c, k) => {
-    if (c === "BIB") return "#/temario/BIB";
+    if (c === "BIB") return "#/bib/temario";
     if (c === "SS") return "#/temario/SS";
     const [bl, n] = k.split("."); const t = IND.programa[c].find(b => b.bloque === bl)?.temas.find(x => String(x.n) === n);
-    const d = t?.ir?.[0]; return d ? (d.doc ? `#/tema/${d.doc}${d.sec ? "/" + d.sec : ""}` : `#/tema/${d.auto}`) : `#/temario/${c}`;
+    const d = t?.ir?.[0]; return d ? (d.doc ? `${c === "BIB" ? "#/bib/tema/" : c === "SS" ? "#/ss/tema/" : "#/tema/"}${d.doc}${d.sec ? "/" + d.sec : ""}` : `#/tema/${d.auto}`) : `#/temario/${c}`;
   };
   const rows = O[sel], hechos = rows.filter(r => S.orden[sel + r.k]).length;
   let h = `<h1>Orden de estudio</h1><p class="sub">De fácil a difícil y, dentro de cada nivel, primero lo que más entra en los exámenes oficiales. Marca cada tema cuando lo tengas estudiado.</p>
@@ -652,7 +654,7 @@ async function vProgreso() {
   h += `<h2>Temas</h2><div class="grid">`;
   for (const t of IND.temas) {
     const p = progresoTema(t.slug, t.secciones);
-    h += `<div class="card link" onclick="location.hash='#/tema/${t.slug}'"><b>${esc(t.titulo)}</b>${star(t.secciones.flatMap(s => s.ex).filter((v, i, a) => a.indexOf(v) === i).slice(0, 0))}<p class="muted">${Math.round(p * 100)}% de repasos marcados</p>${barra(p)}</div>`;
+    h += `<div class="card link" onclick="location.hash='${t.slug.startsWith('bib_') ? '#/bib/tema/' : t.slug.startsWith('ss_') ? '#/ss/tema/' : '#/tema/'}${t.slug}'"><b>${esc(t.titulo)}</b>${star(t.secciones.flatMap(s => s.ex).filter((v, i, a) => a.indexOf(v) === i).slice(0, 0))}<p class="muted">${Math.round(p * 100)}% de repasos marcados</p>${barra(p)}</div>`;
   }
   h += `</div><h2>Preguntas reales por examen</h2>`;
   h += resp.length ? `<table class="t"><tr><th>Examen</th><th>Respondidas</th><th>Aciertos</th><th>%</th></tr>${Object.entries(porEx).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.n}</td><td>${v.ok}</td><td>${Math.round(v.ok / v.n * 100)}%</td></tr>`).join("")}</table>` : `<p class="muted">Aún no has respondido preguntas.</p>`;
@@ -727,7 +729,9 @@ async function router() {
   try {
     if (!ruta) return vPortada();
     if (ruta === "age") return vInicio();
-    if (ruta === "bib") return vBib();
+    if (ruta === "bib" && a[0] === "tema") return vTema(a[1], a[2], a[3], "bib");
+    if (ruta === "bib") return vBib(a[0] === "temario");
+    if (ruta === "ss" && a[0] === "tema") return vTema(a[1], a[2], a[3], "ss");
     if (ruta === "ss") return vSS();
     if (ruta === "ssp") return vSSPreg(a[0]);
     if (ruta === "bibp") return vBibPreg(a[0]);
