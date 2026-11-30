@@ -46,5 +46,31 @@
   "provincia": null,
   "web": "https://www.seg-social.es",
   "nota": "Pendiente de la nueva convocatoria (la última es de diciembre de 2025)."
+ },
+ {
+  "id": "JCYL",
+  "nombre": "Junta de Castilla y León · Cuerpos Administrativo (C1) y Auxiliar (C2)",
+  "boe": "BOCYL",
+  "boe_url": "https://bocyl.jcyl.es",
+  "fecha": null,
+  "hora": null,
+  "lugar": null,
+  "provincia": "Valladolid",
+  "web": "https://www.tramitacastillayleon.jcyl.es",
+  "espera": true,
+  "nota": "En espera. El proceso en curso (convocatoria del BOCYL de 13/01/2026, OEP 2023-2025) ya cerró el plazo de solicitudes. Pendiente de la próxima convocatoria."
+ },
+ {
+  "id": "EXT",
+  "nombre": "Junta de Extremadura · Cuerpos Administrativo (C1) y Auxiliar (C2)",
+  "boe": "DOE",
+  "boe_url": "https://doe.juntaex.es",
+  "fecha": null,
+  "hora": null,
+  "lugar": null,
+  "provincia": null,
+  "web": "https://www.juntaex.es/temas/trabajo-y-empleo/empleo-publico/buscador-de-empleo-publico",
+  "espera": true,
+  "nota": "En espera. El proceso en curso (DOE de 19/12/2025, modificado en abril de 2026) ya cerró el plazo de solicitudes. La OEP 2026 se aprobó en mayo de 2026: pendiente de su convocatoria."
  }
 ]

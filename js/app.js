@@ -160,8 +160,8 @@ function tarjetaCuenta(c, cls = "") {
     ${c.fecha ? `<div class="big" data-cuenta="${c.fecha}T${c.hora || "09:00"}:00"></div>
       <p><b>${new Date(c.fecha + "T12:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</b>${c.hora ? " · " + esc(c.hora) + " h" : " · hora pendiente"}</p>
       <p>${c.lugar ? "📍 " + esc(c.lugar) : "Lugar pendiente de publicar"}</p>`
-    : `<div class="big">—</div><p class="muted">Fecha pendiente de publicar. ${esc(c.nota)}</p>`}
-    <p class="muted"><a href="${esc(c.boe_url)}" target="_blank" rel="noopener">Convocatoria ${esc(c.boe)}</a> · <a href="${esc(c.web)}" target="_blank" rel="noopener">web del proceso</a></p></div>`;
+    : `<div class="big">${c.espera ? "En espera" : "—"}</div><p class="muted">${c.espera ? "" : "Fecha pendiente de publicar. "}${esc(c.nota)}</p>`}
+    <p class="muted"><a href="${esc(c.boe_url)}" target="_blank" rel="noopener">${c.espera ? esc(c.boe) : "Convocatoria " + esc(c.boe)}</a> · <a href="${esc(c.web)}" target="_blank" rel="noopener">web del proceso</a></p></div>`;
 }
 let cuentaInt = null;
 function cuentas() {
@@ -196,6 +196,10 @@ async function vPortada() {
       <div class="opo-cab"><h2>Bibliotecas · Ministerio de Cultura</h2><p>Escala Auxiliar de Archivos, Bibliotecas y Museos · Sección Bibliotecas (C1) · BOE de 2026</p></div>
       <div class="grid">${by.BIB ? tarjetaCuenta(by.BIB, "bibc") : ""}</div>
       <div class="fila"><a class="btn nar" href="#/bib">Entrar en Bibliotecas</a><a class="btn nar o" href="#/temario/BIB">Temario Bibliotecas</a></div>
+    </section>
+    <section class="opo-bloque espera">
+      <div class="opo-cab"><h2>En espera · Comunidades autónomas</h2><p>Sin convocatoria abierta ahora mismo. Gran parte del temario general (Constitución, procedimiento, empleado público…) coincide con AGE.</p></div>
+      <div class="grid">${["JCYL", "EXT"].filter(k => by[k]).map(k => tarjetaCuenta(by[k], "esp")).join("")}</div>
     </section>
   </div>`);
   cuentas();

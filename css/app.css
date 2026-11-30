@@ -235,3 +235,7 @@ input.busca{width:100%;padding:10px 14px;border:1.5px solid var(--lila-b);border
 .bloque.card.nar h3{color:var(--nar)}
 .bloque.card.nar .tema-li .n{color:var(--nar);border-color:var(--nar-b)}
 .opo-tabs a.t-ss.on{background:var(--azul);color:#fff}.opo-tabs a.t-ss{color:var(--azul)}
+
+.opo-bloque.espera{border-color:#C9C3D6;background:#F7F6FA}
+.opo-bloque.espera .opo-cab h2{color:#6B6478}
+.card.esp .big{font-size:1.3rem;color:#6B6478}
