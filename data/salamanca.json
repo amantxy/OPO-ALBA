@@ -1,0 +1,279 @@
+{
+ "nombre": "Auxiliar Técnico/a de Imagen y Sonido · Ayuntamiento de Salamanca",
+ "grupo": "C2",
+ "boe": "BOE-A-2026-24750",
+ "boe_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24750",
+ "web": "https://www.aytosalamanca.es/w/auxiliar-t%C3%A9cnico-de-imagen-y-sonido-una-plaza-libre-",
+ "plazas": "1 plaza · Escala de Administración Especial, subescala de Servicios Especiales · oposición libre.",
+ "solicitudes": "Plazo: 20 días naturales desde el BOE (del 26/11/2026 al 15/12/2026). Tasa: 14,24 € (7,12 € si estás en desempleo).",
+ "examen": [
+  "1.º ejercicio (teórico): cuestionario de al menos 60 preguntas tipo test con 4 opciones (cada error resta 1/3) o al menos 30 preguntas cortas; 0-10 puntos, mínimo 5.",
+  "2.º ejercicio (práctico): 1 o 2 supuestos por escrito de los temas 1 a 18; 0-10 puntos, mínimo 5.",
+  "Fase de prácticas tutorizadas de 2 meses (apto / no apto).",
+  "Requisitos: 16 años y título de Graduado en ESO o equivalente."
+ ],
+ "bases": "Bases en el BOP de Salamanca n.º 221 de 16/11/2026 y BOCYL de 18/11/2026; convocatoria en el BOE de 25/11/2026.",
+ "programa": [
+  {
+   "bloque": "A",
+   "nombre": "Temas específicos (imagen, sonido, conservación y patrimonio audiovisual)",
+   "temas": [
+    {
+     "n": 1,
+     "titulo": "La imagen cinematográfica analógica. Formatos, emulsiones y soportes",
+     "ir": [
+      {
+       "doc": "sal_01"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "titulo": "La imagen cinematográfica digital. Formatos, resolución y soportes",
+     "ir": [
+      {
+       "doc": "sal_02"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "titulo": "La imagen fotográfica analógica. Formatos, emulsiones y soportes",
+     "ir": [
+      {
+       "doc": "sal_03"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "titulo": "La imagen fotográfica digital. Formatos, resolución y soportes",
+     "ir": [
+      {
+       "doc": "sal_04"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "titulo": "La proyección de imágenes. Sistemas y formatos de proyección cinematográfica y digital. La reproducción del sonido",
+     "ir": [
+      {
+       "doc": "sal_05"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "titulo": "El proceso de tratamiento digital de imágenes. Sistemas operativos y entornos gráficos. Software y herramientas de edición. Técnicas y parámetros de corrección avanzada (Photoshop, GIMP, DaVinci Resolve…)",
+     "ir": [
+      {
+       "doc": "sal_06"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "titulo": "La conservación de las imágenes. Digitalización y preservación digital. Del celuloide al DCP. La conversión de formatos",
+     "ir": [
+      {
+       "doc": "sal_07"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "titulo": "Formatos digitales de conservación. El escáner de imágenes fotográficas y cinematográficas",
+     "ir": [
+      {
+       "doc": "sal_08"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "titulo": "Los negativos fotográficos. Tipologías. Estándares de escaneado",
+     "ir": [
+      {
+       "doc": "sal_09"
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "titulo": "La preservación del cine doméstico. Escaneado y archivo",
+     "ir": [
+      {
+       "doc": "sal_10"
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "titulo": "Cómo asegurar la conservación de las imágenes analógicas y digitales. Normas ISO sobre almacenamiento de película fotográfica y cinematográfica",
+     "ir": [
+      {
+       "doc": "sal_11"
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "titulo": "La conservación preventiva en una filmoteca. Control de materiales y condiciones ambientales",
+     "ir": [
+      {
+       "doc": "sal_12"
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "titulo": "Factores y causas de deterioro en las imágenes. Normas esenciales de conservación e intervención en un archivo audiovisual",
+     "ir": [
+      {
+       "doc": "sal_13"
+      }
+     ]
+    },
+    {
+     "n": 14,
+     "titulo": "La clasificación de las colecciones. Soportes y metadatos",
+     "ir": [
+      {
+       "doc": "sal_14"
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "titulo": "Los derechos de imagen. El acceso a los fondos",
+     "ir": [
+      {
+       "doc": "sal_15"
+      }
+     ]
+    },
+    {
+     "n": 16,
+     "titulo": "La Filmoteca de Castilla y León y la preservación del patrimonio cultural audiovisual. Objetivos y líneas de actuación",
+     "ir": [
+      {
+       "doc": "sal_16"
+      }
+     ]
+    },
+    {
+     "n": 17,
+     "titulo": "Ley 7/2024, de 20 de junio, de Patrimonio Cultural de Castilla y León",
+     "ir": [
+      {
+       "doc": "sal_17"
+      }
+     ]
+    },
+    {
+     "n": 18,
+     "titulo": "Las recomendaciones de conservación de la FIAF en los archivos audiovisuales. Normas de conservación de la FIAF. FIAF Moving Image Cataloguing Manual",
+     "ir": [
+      {
+       "doc": "sal_18"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bloque": "B",
+   "nombre": "Calidad, igualdad y materias comunes",
+   "temas": [
+    {
+     "n": 19,
+     "titulo": "Nociones básicas de calidad: modelos. Procesos y gestión por procesos. La dirección por objetivos. La evaluación del desempeño y del rendimiento",
+     "ir": [
+      {
+       "doc": "sal_19"
+      }
+     ]
+    },
+    {
+     "n": 20,
+     "titulo": "Igualdad de trato y no discriminación: conceptos generales. Igualdad entre mujeres y hombres. Diversidad sexual, de género y familiar. IV Plan de Igualdad de Oportunidades entre Mujeres y Hombres de la ciudad de Salamanca",
+     "ir": [
+      {
+       "doc": "sal_20"
+      }
+     ]
+    },
+    {
+     "n": 21,
+     "titulo": "Violencia contra las mujeres: marco conceptual. Violencia de género y violencias sexuales. Prevención. Normativa. Recursos de atención y protección",
+     "ir": [
+      {
+       "doc": "sal_21"
+      }
+     ]
+    },
+    {
+     "n": 22,
+     "titulo": "La Constitución Española de 1978. Derechos y deberes fundamentales de los españoles. Su garantía y suspensión. El Tribunal Constitucional. El Defensor del Pueblo",
+     "ir": [
+      {
+       "doc": "sal_22"
+      }
+     ],
+     "comparte": {
+      "tipo": "parcial",
+      "C1": [],
+      "C2": [],
+      "nota": "Comparte la Constitución con AGE (C1 I.1, C2 I.1)."
+     }
+    },
+    {
+     "n": 23,
+     "titulo": "Fases del procedimiento administrativo común: iniciación, ordenación, instrucción, finalización y ejecución",
+     "ir": [
+      {
+       "doc": "sal_23"
+      }
+     ],
+     "comparte": {
+      "tipo": "parcial",
+      "C1": [],
+      "C2": [],
+      "nota": "Comparte el procedimiento con AGE (C1 III.3, C2 I.11)."
+     }
+    },
+    {
+     "n": 24,
+     "titulo": "El personal al servicio de la administración local. El ingreso en la función pública. La carrera administrativa y la provisión y remoción de puestos de trabajo. Adquisición y pérdida de la condición de funcionario. Las situaciones administrativas",
+     "ir": [
+      {
+       "doc": "sal_24"
+      }
+     ],
+     "comparte": {
+      "tipo": "parcial",
+      "C1": [],
+      "C2": [],
+      "nota": "Comparte el TREBEP con AGE; añade la LBRL y el TRRL."
+     }
+    },
+    {
+     "n": 25,
+     "titulo": "Derechos y deberes de los funcionarios locales. Régimen disciplinario. Sistema retributivo. Incompatibilidades. La Seguridad Social de los funcionarios de la administración local",
+     "ir": [
+      {
+       "doc": "sal_25"
+      }
+     ],
+     "comparte": {
+      "tipo": "parcial",
+      "C1": [],
+      "C2": [],
+      "nota": "Comparte el TREBEP y la Ley 53/1984 con AGE; añade lo local."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,17 @@
 [
  {
+  "id": "SAL",
+  "nombre": "Auxiliar Técnico/a de Imagen y Sonido (C2) · Ayuntamiento de Salamanca",
+  "boe": "BOE-A-2026-24750",
+  "boe_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24750",
+  "fecha": null,
+  "hora": null,
+  "lugar": null,
+  "provincia": "Salamanca",
+  "web": "https://www.aytosalamanca.es/w/auxiliar-t%C3%A9cnico-de-imagen-y-sonido-una-plaza-libre-",
+  "nota": "Inscrita. Plazo de solicitudes hasta el 15/12/2026. La fecha, la hora y el lugar del primer ejercicio se publicarán con el tribunal en el BOP de Salamanca y en la web municipal."
+ },
+ {
   "id": "C2",
   "nombre": "Auxiliar Administrativo del Estado (C2)",
   "boe": "BOE-A-2026-24839",

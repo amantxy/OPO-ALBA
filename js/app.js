@@ -86,6 +86,7 @@ function chipOpo(cubre) {
   if (cubre?.C1?.length) out.push(`<span class="chip c1">C1 · ${cubre.C1.join(", ")}</span>`);
   if (cubre?.C2?.length) out.push(`<span class="chip c2">C2 · ${cubre.C2.join(", ")}</span>`);
   if (cubre?.BIB?.length) out.push(`<span class="chip nuevo-nar">Bibliotecas · ${cubre.BIB.join(", ")}</span>`);
+  if (cubre?.SAL?.length) out.push(`<span class="chip nuevo-verde">Imagen y Sonido · Tema ${cubre.SAL.join(", ")}</span>`);
   if (cubre?.SS?.length) out.push(`<span class="chip nuevo-azul">Seg. Social · ${cubre.SS.join(", ")}</span>`);
   return out.join("");
 }
@@ -182,6 +183,11 @@ async function vPortada() {
   const by = Object.fromEntries(CONV.map(c => [c.id, c]));
   pintar(`<h1>Hola, Alba</h1><p class="sub">Tus oposiciones. Elige por dónde quieres estudiar hoy.</p>
   <div class="portada">
+    <section class="opo-bloque sal">
+      <div class="opo-cab"><h2>Imagen y Sonido · Ayuntamiento de Salamanca</h2><p>Auxiliar Técnico/a de Imagen y Sonido (C2) · 1 plaza · oposición libre · BOE de 25/11/2026 · inscrita</p></div>
+      <div class="grid">${by.SAL ? tarjetaCuenta(by.SAL, "salc") : ""}</div>
+      <div class="fila"><a class="btn verde" href="#/sal">Entrar en Imagen y Sonido</a><a class="btn verde o" href="#/sal/temario">Temario completo (25 temas)</a></div>
+    </section>
     <section class="opo-bloque age">
       <div class="opo-cab"><h2>Administración General del Estado</h2><p>Administrativo (C1) y Auxiliar (C2) · BOE de 26/11/2026 · examen en Valladolid</p></div>
       <div class="grid">${["C1", "C2"].filter(k => by[k]).map(k => tarjetaCuenta(by[k], k === "C1" ? "l" : "m")).join("")}</div>
@@ -288,7 +294,7 @@ async function temarioOtro(file, titulo, cls, linkTxt, linkHref, banco, ruta) {
     for (const t of b.temas) {
       const c = t.comparte;
       const chip = c ? `<span class="chip ${c.tipo === "total" ? "comp" : "parc"}">${c.tipo === "total" ? "Compartido" : "En parte"} · ${c.C1.concat(c.C2).join(", ")}</span>${c.nota ? `<span class="muted"> ${esc(c.nota)}</span>` : ""}` : `<span class="chip nuevo-${cls}">Nuevo</span>`;
-      const links = (t.ir || []).map(d => d.doc ? `<a class="btn s" href="${cls === "nar" ? "#/bib/tema/" : cls === "azul" ? "#/ss/tema/" : "#/tema/"}${d.doc}${d.sec ? "/" + d.sec : ""}">${esc(SECN[d.doc + "/" + d.sec] || nombres[d.doc] || d.doc)}</a>` : `<a class="btn s o" href="#/tema/${d.auto}">Tema ${d.auto.replace("C1-", "C1 ").replace(/-/g, ".")}</a>`).join(" ");
+      const links = (t.ir || []).map(d => d.doc ? `<a class="btn s" href="${cls === "nar" ? "#/bib/tema/" : cls === "azul" ? "#/ss/tema/" : cls === "verde" ? "#/sal/tema/" : "#/tema/"}${d.doc}${d.sec ? "/" + d.sec : ""}">${esc(SECN[d.doc + "/" + d.sec] || nombres[d.doc] || (d.doc.startsWith("sal_") ? "Temario completo, resumen y fichas" : d.doc))}</a>` : `<a class="btn s o" href="#/tema/${d.auto}">Tema ${d.auto.replace("C1-", "C1 ").replace(/-/g, ".")}</a>`).join(" ");
       const nq = porTema[b.bloque + "." + t.n] || 0;
       const ql = nq && ruta ? ` <a class="btn s o" href="#/${ruta}/${b.bloque}.${t.n}">★ ${nq} preguntas de examen</a>` : "";
       h += `<div class="tema-li"><div class="n">${b.bloque}.${t.n}</div><div class="t">${esc(t.titulo)}<div class="fila" style="margin-top:6px">${chip}</div><div class="fila" style="margin-top:6px">${links || '<span class="pend">En preparación</span>'}${ql}</div></div></div>`;
@@ -307,6 +313,18 @@ async function vSSPreg(t) {
   const tit = t === "SUP" ? "Supuestos prácticos de los exámenes oficiales, con el enunciado del caso." : (B.programa.find(b => b.bloque === bl)?.temas.find(x => String(x.n) === n)?.titulo || "");
   pintar(`<p class="muted"><a href="#/ss">← Seguridad Social</a></p><h1 class="azul-t">${t === "SUP" ? "Supuestos prácticos" : "Tema " + esc(t)} · preguntas de examen</h1><p class="sub">${esc(tit)}</p><div id="cont"></div>`);
   vPreguntas($("#cont"), t === "SUP" ? PSS.filter(p => p.parte > 1).sort((a, b) => a.examen.localeCompare(b.examen) || a.reserva - b.reserva || a.n - b.n) : PSS.filter(p => p.tema === t), true);
+}
+async function vSal(ancla) {
+  menu("sal");
+  const B = await json("data/salamanca.json"); const CONV = await json("data/convocatorias.json").catch(() => []);
+  const c = CONV.find(x => x.id === "SAL");
+  pintar(`<p class="muted"><a href="#/">← Mis oposiciones</a></p><h1 class="verde-t">Imagen y Sonido · Ayuntamiento de Salamanca</h1><p class="sub">${esc(B.nombre)} (${B.grupo})</p>
+  <div class="grid">${c ? tarjetaCuenta(c, "salc") : ""}<div class="card salc"><h3>El examen</h3><ul>${B.examen.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="card salc"><h3>Plaza y solicitudes</h3><p>${esc(B.plazas)}</p><p class="muted">${esc(B.solicitudes)}</p><p class="muted">${esc(B.bases)}</p><p><a href="${esc(B.boe_url)}" target="_blank" rel="noopener">Convocatoria ${esc(B.boe)}</a> · <a href="${esc(B.web)}" target="_blank" rel="noopener">web del proceso</a></p></div></div>
+  <div class="aviso">Cada tema tiene su <b>temario desarrollado</b> (con el texto literal de las normas cuando las hay), <b>resumen</b>, <b>esquema</b>, <b>fichas Cornell</b> y <b>tarjetas</b>. Todo contrastado con las fuentes oficiales que se citan al principio de cada tema.</div>
+  <div id="temario-sal"></div>` + await temarioOtro("data/salamanca.json", "Temario oficial · Anexo I de las bases (25 temas)", "verde", "", "", [], ""));
+  cuentas();
+  if (ancla) { const el = document.getElementById("temario-sal"); if (el) el.scrollIntoView(); }
 }
 async function vSS() {
   menu("ss"); await baseSS();
@@ -342,10 +360,10 @@ async function vTema(slug, secKey, tab, ctx) {
     if (k === "esquema") return sec.esquema.length; if (k === "cornell" || k === "tarjetas") return sec.cornell.filas.length;
     if (k === "examen") return sec.preguntas.length; return true;
   });
-  if (!tab && ctx === "bib" && disponibles.find(([k]) => k === "apuntes")) tab = "apuntes";
+  if (!tab && (ctx === "bib" || ctx === "sal") && disponibles.find(([k]) => k === "apuntes")) tab = "apuntes";
   if (!tab || !disponibles.find(([k]) => k === tab)) tab = disponibles[0][0];
   const r = rep(slug, sec.key);
-  let h = `<p class="muted">${ctx === "bib" ? `<a href="#/bib/temario">← Temario de Bibliotecas</a>` : ctx === "ss" ? `<a href="#/ss">← Seguridad Social</a>` : `<a href="#/temario">← Temario</a>`}</p><h1>${esc(T.titulo)}</h1><div>${chipOpo(T.cubre)}</div>`;
+  let h = `<p class="muted">${ctx === "sal" ? `<a href="#/sal/temario">← Temario de Imagen y Sonido</a>` : ctx === "bib" ? `<a href="#/bib/temario">← Temario de Bibliotecas</a>` : ctx === "ss" ? `<a href="#/ss">← Seguridad Social</a>` : `<a href="#/temario">← Temario</a>`}</p><h1>${esc(T.titulo)}</h1><div>${chipOpo(T.cubre)}</div>`;
   if (T.auto) h += `<div class="aviso">${T.ofimatica ? "Tema de ofimática: aquí tienes las preguntas reales de los exámenes oficiales sobre este tema. El resumen, el esquema y las fichas están en preparación." : "Texto oficial del BOE de este tema y preguntas reales de examen. El resumen, el esquema y las fichas Cornell están en preparación."}</div>`;
   if (T.secciones.length > 1) h += `<div class="secnav">${T.secciones.map(s => `<a class="${s.key === sec.key ? "on" : ""}" href="${P}${slug}/${s.key}/${tab}">${esc(s.corto)}</a>`).join("")}</div>`;
   h += `<h2>${esc(sec.titulo)}${star(sec.ex)}</h2>${sec.programa ? `<p class="sub">${esc(sec.programa)}</p>` : ""}`;
@@ -730,6 +748,8 @@ async function router() {
   try {
     if (!ruta) return vPortada();
     if (ruta === "age") return vInicio();
+    if (ruta === "sal" && a[0] === "tema") return vTema(a[1], a[2], a[3], "sal");
+    if (ruta === "sal") return vSal(a[0] === "temario");
     if (ruta === "bib" && a[0] === "tema") return vTema(a[1], a[2], a[3], "bib");
     if (ruta === "bib") return vBib(a[0] === "temario");
     if (ruta === "ss" && a[0] === "tema") return vTema(a[1], a[2], a[3], "ss");

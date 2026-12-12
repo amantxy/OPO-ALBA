@@ -239,3 +239,17 @@ input.busca{width:100%;padding:10px 14px;border:1.5px solid var(--lila-b);border
 .opo-bloque.espera{border-color:#C9C3D6;background:#F7F6FA}
 .opo-bloque.espera .opo-cab h2{color:#6B6478}
 .card.esp .big{font-size:1.3rem;color:#6B6478}
+
+/* Imagen y Sonido (Ayto. Salamanca) en verde */
+:root{--verde:#1E6B52;--verde-b:#9FD1BE;--verde-p:#E9F6F0}
+.verde-t{color:var(--verde)}
+.bloque.card.verde{border-color:var(--verde-b);background:var(--verde-p)}
+.bloque.card.verde h3{color:var(--verde)}
+.bloque.card.verde .tema-li .n{color:var(--verde);border-color:var(--verde-b)}
+.btn.verde{background:var(--verde);border-color:var(--verde);color:#fff}
+.btn.verde.o{background:#fff;color:var(--verde);border-color:var(--verde-b)}
+.chip.nuevo-verde{background:var(--verde-p);color:var(--verde);border:1px solid var(--verde-b);font-weight:bold}
+.opo-bloque.sal{border-color:var(--verde-b);background:var(--verde-p)}
+.opo-bloque.sal .opo-cab h2{color:var(--verde)}
+.card.salc{border-top:4px solid var(--verde)}.card.salc h3{color:var(--verde)}
+.verde-zona{margin-top:26px;padding-top:6px;border-top:3px solid var(--verde-b)}
