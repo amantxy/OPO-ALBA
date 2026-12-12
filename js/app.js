@@ -321,6 +321,7 @@ async function vSal(ancla) {
   pintar(`<p class="muted"><a href="#/">← Mis oposiciones</a></p><h1 class="verde-t">Imagen y Sonido · Ayuntamiento de Salamanca</h1><p class="sub">${esc(B.nombre)} (${B.grupo})</p>
   <div class="grid">${c ? tarjetaCuenta(c, "salc") : ""}<div class="card salc"><h3>El examen</h3><ul>${B.examen.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
     <div class="card salc"><h3>Plaza y solicitudes</h3><p>${esc(B.plazas)}</p><p class="muted">${esc(B.solicitudes)}</p><p class="muted">${esc(B.bases)}</p><p><a href="${esc(B.boe_url)}" target="_blank" rel="noopener">Convocatoria ${esc(B.boe)}</a> · <a href="${esc(B.web)}" target="_blank" rel="noopener">web del proceso</a></p></div></div>
+  <div class="card salc"><h3>Temario completo en un solo PDF</h3><p>Los 25 temas desarrollados con portada, índice enlazado y numeración continua (193 páginas). Ideal para imprimir o leer en la tableta.</p><a class="btn verde" href="pdf/temario_imagen_sonido_salamanca.pdf" target="_blank" rel="noopener" download>Descargar PDF</a></div>
   <div class="aviso">Cada tema tiene su <b>temario desarrollado</b> (con el texto literal de las normas cuando las hay), <b>resumen</b>, <b>esquema</b>, <b>fichas Cornell</b> y <b>tarjetas</b>. Todo contrastado con las fuentes oficiales que se citan al principio de cada tema.</div>
   <div id="temario-sal"></div>` + await temarioOtro("data/salamanca.json", "Temario oficial · Anexo I de las bases (25 temas)", "verde", "", "", [], ""));
   cuentas();
