@@ -253,3 +253,7 @@ input.busca{width:100%;padding:10px 14px;border:1.5px solid var(--lila-b);border
 .opo-bloque.sal .opo-cab h2{color:var(--verde)}
 .card.salc{border-top:4px solid var(--verde)}.card.salc h3{color:var(--verde)}
 .verde-zona{margin-top:26px;padding-top:6px;border-top:3px solid var(--verde-b)}
+
+figure.fig{margin:1rem 0;text-align:center}
+figure.fig img{max-width:100%;height:auto;border-radius:8px;border:1px solid #e6e0ee;background:#fff}
+figure.fig figcaption{font-size:.85rem;color:#6B5F7A;font-style:italic;margin-top:.35rem}
